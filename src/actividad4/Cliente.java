@@ -17,9 +17,10 @@ public class Cliente {
 
 	String tipoTarjeta;
 	int numeroTarjeta;
-
-	int saldoEnCuenta;
-	int deudaTarjeta;
+	
+	String tipoBilletera;
+	float saldoEnCuenta=0;
+	int deudaTarjeta=0;
 
 	public Cliente() {
 
@@ -30,7 +31,7 @@ public class Cliente {
 		this.nombre = nombre;
 		this.apellido = apellido;
 	}
-
+	
 	public int getDni() {
 		return dni;
 	}
@@ -126,25 +127,52 @@ public class Cliente {
 	public void setNumeroTarjeta(int numeroTarjeta) {
 		this.numeroTarjeta = numeroTarjeta;
 	}
+	
+	public String getTipoBilletera() {
+		return tipoBilletera;
+	}
 
-	public int getSaldoEnCuenta() {
+	public void setTipoBilletera(String tipoBilletera) {
+		this.tipoBilletera = tipoBilletera;
+	}
+	public float getSaldoEnCuenta() {
 		return saldoEnCuenta;
 	}
 
-	public void setSaldoEnCuenta(int saldoEnCuenta) {
+	public void setSaldoEnCuenta(float saldoEnCuenta) {
 		this.saldoEnCuenta = saldoEnCuenta;
 	}
 
 	public int getDeudaTarjeta() {
-		if() {
-		deudaTarjeta=+5000;
-		}
-		
 		return deudaTarjeta;
 	}
 
 	public void setDeudaTarjeta(int deudaTarjeta) {
 		this.deudaTarjeta = deudaTarjeta;
 	}
+	
+	public void cobroMantenimiento() {
+		deudaTarjeta = +5000;
+	}
+
+	public void interesAhorros() {
+		saldoEnCuenta= saldoEnCuenta*1.10f;		
+	}
+	
+	public void cierreMes() {
+		saldoEnCuenta=-deudaTarjeta;
+		System.out.println("Saldo en la cuenta: "+saldoEnCuenta);
+	}
+
+	public String mostrarResumen() {
+		return "Cliente [dni=" + dni + ", nombre=" + nombre + ", apellido=" + apellido + ", telefono=" + telefono
+				+ ", mail=" + mail + ", direccion=" + direccion + ", localidad=" + localidad + ", codigoPostal="
+				+ codigoPostal + ", claveSeguridad=" + claveSeguridad + ", claseCliente=" + claseCliente
+				+ ", tipoTarjeta=" + tipoTarjeta + ", numeroTarjeta=" + numeroTarjeta + ", tipoBilletera="
+				+ tipoBilletera + ", saldoEnCuenta=" + saldoEnCuenta + ", deudaTarjeta=" + deudaTarjeta + "]";
+	}
+
+
+
 
 }
